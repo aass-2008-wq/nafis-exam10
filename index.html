@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>محاكي نافس – اختبار 10 (الإيثار)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0b2d5c; --blue2:#0f3b78; --gold:#d6b25e;
+      --bg:#f4f7fc; --card:#fff; --muted:#6b7a90;
+      --ok:rgba(34,197,94,.12); --okb:rgba(34,197,94,.25);
+      --bad:rgba(220,38,38,.10); --badb:rgba(220,38,38,.22);
+      --sel:rgba(214,178,94,.18); --selb:rgba(214,178,94,.55);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:"Tajawal",Arial,sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(214,178,94,.22), transparent 60%),
+        radial-gradient(800px 500px at 10% 0%, rgba(15,59,120,.18), transparent 55%),
+        var(--bg);
+      color:var(--blue);min-height:100vh;
+    }
+    header{
+      background:#fff;border-bottom:1px solid rgba(0,0,0,.08);
+      position:sticky;top:0;z-index:10
+    }
+    .topbar{height:6px;background:linear-gradient(90deg,var(--gold),var(--blue2))}
+    .nav{
+      max-width:1100px;margin:auto;padding:12px 16px;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap
+    }
+    h1{margin:0;font-size:18px;font-weight:1000}
+    .btn{
+      border:0;cursor:pointer;padding:10px 12px;border-radius:12px;font-weight:1000;
+      font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+    }
+    .btnGhost{background:rgba(214,178,94,.12);border:1px solid rgba(214,178,94,.45);color:var(--blue)}
+    .btnPrimary{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff}
+    .btn:disabled{opacity:.6}
+    .wrap{max-width:1100px;margin:auto;padding:16px}
+    .panel{background:#fff;border-radius:18px;border:1px solid rgba(11,45,92,.10);box-shadow:0 14px 30px rgba(11,45,92,.10);margin-bottom:14px}
+    .panelBody{padding:14px 16px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;background:rgba(15,59,120,.06);border:1px solid rgba(15,59,120,.12);color:var(--blue);font-weight:1000;font-size:13px}
+    .muted{color:var(--muted);font-weight:900;font-size:13px}
+    .progress{height:10px;border-radius:999px;background:rgba(11,45,92,.10);overflow:hidden}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--blue2))}
+    .card{background:#fff;border-radius:16px;border:1px solid rgba(11,45,92,.10);padding:14px;margin-top:12px}
+    .qTitle{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .opts{margin-top:10px;display:grid;gap:10px}
+    .opt{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:12px 14px;border:1px solid rgba(11,45,92,.15);border-radius:14px;cursor:pointer;background:#fff}
+    .opt input{margin-top:4px;transform:scale(1.2)}
+    .opt span{min-width:0;line-height:1.9;font-weight:800;color:#22324a}
+    .opt.selected{background:var(--sel);border-color:var(--selb)}
+    .locked{opacity:.7;pointer-events:none}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .result{display:none;margin-top:12px;padding:12px;border-radius:14px;background:var(--ok);border:1px solid var(--okb);font-weight:1000}
+    .danger{background:var(--bad)!important;border-color:var(--badb)!important}
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar"></div>
+  <div class="nav">
+    <div>
+      <h1>محاكي نافس – اختبار 10 (الإيثار)</h1>
+      <div class="muted">
+        نص طويل + 15 سؤالًا على الفهم العميق، الاستنتاج، التحليل، والمهارات العليا
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btnGhost" href="https://aass-2008-wq.github.io/lughti-nafis/">⬅ رجوع للمنصة</a>
+      <button class="btn btnPrimary" id="startBtn">بدء الاختبار</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="panel">
+  <div class="panelBody">
+    <div class="badges">
+      <div class="badge">👤 الطالب: <span id="studentName">—</span></div>
+      <div class="badge">🏫 الفصل: <span id="studentClass">—</span></div>
+      <div class="badge" id="timer">⏱️ الوقت: 18:00</div>
+      <div class="badge" id="answered">✅ مجاب: 0 / 15</div>
+    </div>
+    <div class="muted">اقرأ النص جيدًا ثم أجب عن الأسئلة</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panelBody">
+    <strong>النص القرائي: عندما ينتصر الإيثار</strong>
+    <div style="margin-top:10px;line-height:2;font-weight:800;color:#22324a">
+
+كان أهل قرية “الود” يعيشون حياة بسيطة، يتعاونون فيما بينهم، ويعرف كل واحد منهم الآخر. غير أن بعض المواقف تكشف حقيقة الإنسان أكثر من غيرها، وتُظهر معدن النفوس وقت الشدة. ففي أحد الأعوام، أصابت القرية موجة برد قاسية، لم تشهد مثلها منذ سنوات طويلة. تجمّدت المياه، وقلّت الموارد، وبدأ بعض الناس يفكرون في أنفسهم فقط، يخزنون ما لديهم خوفًا من المجهول.
+
+في تلك الفترة، كان هناك رجل اسمه “سالم”، يعيش مع أسرته في بيت صغير، لا يملك الكثير من المال، لكنه كان معروفًا بحسن خلقه وابتسامته الدائمة. كان لديه مخزون بسيط من الطعام والملابس الشتوية، يكاد يكفي أسرته فقط، ومع ذلك سمع أن جارهم العجوز يعيش وحده ولا يجد ما يدفئ به جسده. لم يتردد سالم كثيرًا، حمل جزءًا من طعامه وبعض الأغطية وذهب إليه، وقال له مبتسمًا: “نحن عائلة واحدة، ولن يبرد أحد بيننا”.
+
+وصل الخبر إلى أهل القرية، فبدأ البعض يشعر بالخجل من أنفسهم، وتساءلوا: كيف يقدّم سالم القليل الذي يملكه، ونحن نملك أكثر منه ولم نفكر إلا في أنفسنا؟ شيئًا فشيئًا تغيّر الحال، وأصبح كل واحد منهم يبحث عمن يحتاج المساعدة، لا لأنه غني، بل لأنه شعر أن الإنسان يعيش بقلبه قبل جسده.
+
+مرت الأيام، وانتهت موجة البرد، لكن الخير الذي اشتعل في قلوب الناس لم ينتهِ. صار الأطفال يسمعون قصة سالم في المدرسة، فيتعلمون منها معنى الإيثار، وأن العطاء لا يقاس بما نملك، بل بما نقدّم وقت الحاجة. ولم ينسَ أهل القرية أن القرية لم تتغير بسبب المال، بل بسبب شخص قرر أن يقدّم غيره على نفسه.
+
+وهكذا أدرك الناس أن الإيثار ليس مجرد كلمة تُقال، بل سلوكٌ يصنع فرقًا حقيقيًا في حياة الآخرين، وقد يكون سببًا في تغيير مجتمع كامل.
+
+    </div>
+  </div>
+</section>
+
+<section class="panel locked" id="examArea">
+  <div class="panelBody">
+    <div id="questions"></div>
+
+    <div class="actions">
+      <button class="btn btnPrimary" id="submitBtn">تسليم الاختبار</button>
+      <button class="btn btnGhost" id="resetBtn" type="button">إعادة المحاولة</button>
+      <button class="btn btnGhost" id="sendBtn" type="button" onclick="sendScore()" disabled>إرسال النتيجة للمعلم</button>
+    </div>
+
+    <div class="result" id="resultBox"></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* تحميل بيانات الطالب */
+(function(){
+  let name="",cls="";
+  try{
+    const saved=JSON.parse(localStorage.getItem("studentData")||"null");
+    if(saved){name=saved.name||"";cls=saved.classroom||"";}
+  }catch(e){}
+  const p=new URLSearchParams(location.search);
+  if(p.get("name"))name=p.get("name");
+  if(p.get("cls"))cls=p.get("cls");
+  document.getElementById("studentName").textContent=name||"—";
+  document.getElementById("studentClass").textContent=cls||"—";
+})();
+
+/* الأسئلة */
+const EXAM=[
+{ id:1,skill:"فكرة رئيسة",q:"ما الفكرة الرئيسة للنص؟",
+choices:["وصف برد القرية فقط.","أثر الإيثار في تغيير المجتمع.","سرد قصة عن الفقر.","تعليم الأطفال أهمية الدراسة."],ans:1},
+{ id:2,skill:"استنتاج",q:"لماذا كان موقف سالم مؤثرًا؟",
+choices:["لأنه غني جدًا.","لأنه كان يملك الكثير.","لأنه آثر غيره رغم قلة ما يملك.","لأنه يحب الشهرة."],ans:2},
+{ id:3,skill:"تحليل موقف",q:"كيف كان تصرف بعض أهل القرية في بداية الأزمة؟",
+choices:["كانوا متعاونين منذ البداية.","فكروا في أنفسهم فقط.","لم يتأثر أحد.","كانوا سعداء بالبرد."],ans:1},
+{ id:4,skill:"سبب ونتيجة",q:"ما نتيجة تصرف سالم؟",
+choices:["زاد الفقر.","لم يتغير شيء.","انتشر الإيثار بين الناس.","ترك أهل القرية قريتهم."],ans:2},
+{ id:5,skill:"فكرة جزئية",q:"ما الفكرة الأساسية للفقرة الأخيرة؟",
+choices:["البرد عاد مرة أخرى.","الإيثار كلمة جميلة فقط.","الإيثار سلوك يغير المجتمع.","الأطفال لا يفهمون المعنى."],ans:2},
+{ id:6,skill:"عنوان مناسب",q:"العنوان الأنسب للنص:",
+choices:["موجة برد عابرة.","رجل غني في القرية.","الإيثار الذي بدّل القلوب.","القرية الحزينة."],ans:2},
+{ id:7,skill:"استنتاج",q:"ماذا نفهم عن شخصية سالم؟",
+choices:["بخيل.","محب للخير.","عديم المسؤولية.","قاسِ القلب."],ans:1},
+{ id:8,skill:"تفسير عبارة",q:"المقصود بقول الكاتب: (الإنسان يعيش بقلبه قبل جسده):",
+choices:["القلب أهم من العقل.","المشاعر لا قيمة لها.","القيمة في الرحمة والعطاء.","الحياة بلا جسد ممكنة."],ans:2},
+{ id:9,skill:"نقد",q:"أي حكم ناقد صحيح؟",
+choices:["الإيثار يضعف المجتمع.","الإيثار يساعد على ترابط الناس.","الإيثار بلا فائدة.","الإيثار سبب المشكلات."],ans:1},
+{ id:10,skill:"ربط معلومات",q:"ذكر الأطفال في النص لأن:",
+choices:["لا علاقة لهم بالقصة.","لبيان انتشار أثر الإيثار.","للسخرية منهم.","لأنهم سبب الأزمة."],ans:1},
+{ id:11,skill:"استنتاج غير مباشر",q:"تصرف الناس بعد سالم يدل على:",
+choices:["أنه أجبرهم.","أنهم تأثروا بموقفه.","أنهم غضبوا منه.","أنهم تركوا القرية."],ans:1},
+{ id:12,skill:"مقارنة",q:"قبل موقف سالم كان أهل القرية:",
+choices:["متعاونين.","أنانيين غالبًا.","لا يشعرون بالبرد.","أغنياء جدًا."],ans:1},
+{ id:13,skill:"معلومة ضمنية",q:"لماذا شعر بعض الناس بالخجل؟",
+choices:["لأنهم مرضوا.","لأن سالم سخر منهم.","لأنهم لم يساعدوا غيرهم.","لأن البرد انتهى."],ans:2},
+{ id:14,skill:"فهم دقيق",q:"ما معنى كلمة الإيثار؟",
+choices:["حب النفس فقط.","تقديم الآخرين على النفس.","الكسل.","الخوف من الآخرين."],ans:1},
+{ id:15,skill:"تطبيق",q:"كيف يطبق الطالب هذا الدرس؟",
+choices:["يحتفظ بكل شيء لنفسه.","لا يساعد أحدًا.","يساعد من يحتاج حتى لو كان يملك القليل.","يسخر من المحتاجين."],ans:2}
+];
+
+const examArea=document.getElementById("examArea");
+const questionsEl=document.getElementById("questions");
+const timerEl=document.getElementById("timer");
+const answeredEl=document.getElementById("answered");
+const barEl=document.getElementById("bar");
+const resultBox=document.getElementById("resultBox");
+const startBtn=document.getElementById("startBtn");
+const submitBtn=document.getElementById("submitBtn");
+const resetBtn=document.getElementById("resetBtn");
+const sendBtn=document.getElementById("sendBtn");
+
+const DURATION_SEC=18*60;
+let remaining=DURATION_SEC,timerId=null,started=false,submitted=false,lastScore=null;
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function build(){
+questionsEl.innerHTML=EXAM.map(it=>`
+<div class="card q" data-id="${it.id}" data-ans="${it.ans}">
+<div class="qTitle"><strong>س${it.id}: ${it.q}</strong><span class="muted">${it.skill}</span></div>
+<div class="opts">${it.choices.map((c,i)=>`
+<label class="opt"><input type="radio" name="q${it.id}" value="${i}"><span>${c}</span></label>`).join("")}</div>
+</div>`).join("");
+}
+function update(){
+const a=document.querySelectorAll('input[type="radio"]:checked').length;
+answeredEl.textContent="✅ مجاب: "+a+" / "+EXAM.length;
+barEl.style.width=Math.round(a/EXAM.length*100)+"%";
+}
+function start(){
+if(started)return;
+started=true;
+examArea.classList.remove("locked");
+build();update();
+timerEl.textContent="⏱️ الوقت: "+fmt(remaining);
+timerId=setInterval(()=>{
+remaining--;if(remaining<0)remaining=0;
+timerEl.textContent="⏱️ الوقت: "+fmt(remaining);
+if(remaining<=0){clearInterval(timerId);submit(true);}
+},1000);
+}
+function submit(auto=false){
+if(submitted)return;
+submitted=true;
+if(timerId)clearInterval(timerId);
+let score=0;
+document.querySelectorAll(".q").forEach(q=>{
+const id=q.dataset.id,ans=q.dataset.ans;
+const chosen=(document.querySelector('input[name="q'+id+'"]:checked')||{}).value;
+if(String(chosen)===String(ans))score++;else q.style.outline="3px solid rgba(220,38,38,.35)";
+});
+const p=Math.round(score/EXAM.length*100);
+lastScore=p;
+resultBox.style.display="block";
+resultBox.classList.toggle("danger",p<60);
+resultBox.textContent=(auto?"⏰ انتهى الوقت. ":"")+`النتيجة: ${score} من ${EXAM.length} (${p}٪)`;
+document.querySelectorAll('input[type="radio"]').forEach(i=>i.disabled=true);
+submitBtn.disabled=true;
+sendBtn.disabled=false;
+window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+function reset(){
+if(timerId)clearInterval(timerId);
+remaining=DURATION_SEC;started=false;submitted=false;lastScore=null;
+examArea.classList.add("locked");
+questionsEl.innerHTML="";
+resultBox.style.display="none";
+barEl.style.width="0%";
+answeredEl.textContent="✅ مجاب: 0 / "+EXAM.length;
+timerEl.textContent="⏱️ الوقت: "+fmt(remaining);
+sendBtn.disabled=true;
+sendBtn.textContent="إرسال النتيجة للمعلم";
+sendBtn.dataset.sent="false";
+window.scrollTo({top:0});
+}
+startBtn.onclick=start;
+submitBtn.onclick=()=>submit(false);
+resetBtn.onclick=reset;
+examArea.addEventListener("change",e=>{
+if(e.target.matches("input[type=radio]")){
+e.target.closest(".q").querySelectorAll(".opt").forEach(o=>o.classList.remove("selected"));
+e.target.closest(".opt").classList.add("selected");
+update();
+}
+});
+timerEl.textContent="⏱️ الوقت: "+fmt(remaining);
+
+/* Google Sheets */
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbyHVg4Ozz5mD24xw6M7BKh_lTMObtfstWSFIfn8vRLZDQRn2pLp64zKhqRNjsG3OEth/exec";
+const examNumber=10;
+
+function sendScore(){
+if(lastScore===null){alert("سلّم الاختبار أولًا.");return;}
+const name=document.getElementById("studentName").textContent.trim();
+const cls=document.getElementById("studentClass").textContent.trim();
+if(!name||name==="—"||!cls||cls==="—"){alert("ارجع للمنصة وسجل اسمك وفصلك.");return;}
+if(sendBtn.dataset.sent==="true"){alert("أُرسلت مسبقًا.");return;}
+sendBtn.disabled=true;
+sendBtn.textContent="جاري الإرسال...";
+const d=new FormData();
+d.append("name",name);
+d.append("classroom",cls);
+d.append("exam",String(examNumber));
+d.append("score",String(lastScore));
+
+fetch(WEB_APP_URL,{method:"POST",body:d,mode:"no-cors"})
+.catch(()=>{alert("خطأ بالإرسال");sendBtn.disabled=false;sendBtn.textContent="إرسال النتيجة للمعلم";return;});
+
+setTimeout(()=>{
+alert("تم تسجيل النتيجة.");
+sendBtn.textContent="تم الإرسال ✅";
+sendBtn.dataset.sent="true";
+sendBtn.disabled=true;
+},500);
+}
+</script>
+
+</body>
+</html>
